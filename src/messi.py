@@ -1,8 +1,9 @@
 import pygame
+from .utils import resource_path
 
 class Messi:
     def __init__(self,x,y):
-        self.spriteSheet = pygame.transform.scale2x(pygame.image.load("../graphs/messi2.png").convert_alpha())
+        self.spriteSheet = pygame.transform.scale2x(pygame.image.load(resource_path("graphs/messi.png")).convert_alpha())
         self.spriteSheet.set_colorkey((255, 255, 255))
         self.frameSize = 256
         self.frames = [self.getFrame(x, 0) for x in range(6)]
@@ -27,7 +28,11 @@ class Messi:
         self.currentFrame = self.frames[3]
 
         self.kapeczki = 0
-        self.font = pygame.font.Font("../fonts/PixelifySans-Regular.ttf", 40)
+        self.font = pygame.font.Font(resource_path("fonts/PixelifySans-Regular.ttf"), 40)
+
+        self.crowdVoice = pygame.mixer.Sound(resource_path("music/crowd-large-outrage-then-booing-reaction-hockey-game-2011-25915 (mp3cut.net).mp3"))
+        self.crowdVoice.set_volume(1.0)
+
 
     def getFrame(self, frame_x, frame_y):
         rect = pygame.Rect(frame_x * self.frameSize, frame_y * self.frameSize, self.frameSize, self.frameSize)
@@ -81,37 +86,37 @@ class Messi:
 
         if self.currentFrame == self.rightKick[0]:
             rect = pygame.FRect(self.x+160, self.y+230, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
         elif self.currentFrame == self.rightKick[1]:
             rect = pygame.FRect(self.x+174, self.y+210, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
         elif self.currentFrame == self.rightKick[2]:
             rect = pygame.FRect(self.x+184, self.y+172, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
         elif self.currentFrame == self.leftKick[0]:
             rect = pygame.FRect(self.x+256-160, self.y+230, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
         elif self.currentFrame == self.leftKick[1]:
             rect = pygame.FRect(self.x+256-174, self.y+210, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
         elif self.currentFrame == self.leftKick[2]:
             rect = pygame.FRect(self.x+256-184, self.y+172, 24, 24)
-            if rect.colliderect(ball.rect):
+            if rect.colliderect(ball.rect) and ball.speedy >= 0:
                 ball.jump(rect)
                 self.kapeczki += 1
 
@@ -121,6 +126,7 @@ class Messi:
         self.move_player()
 
     def reset(self):
+        self.crowdVoice.play()
         self.currentFrames = [self.frames[3]]
         self.x = self.resetx
         self.y = self.resety

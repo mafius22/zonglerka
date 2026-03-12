@@ -1,8 +1,8 @@
 import sys
 import pygame
-from ball import Ball
-from messi import Messi
-
+from .ball import Ball
+from .messi import Messi
+from .utils import resource_path
 
 class Game:
     def __init__(self):
@@ -14,17 +14,20 @@ class Game:
         pygame.display.set_caption(self.name)
         self.clock = pygame.time.Clock()
         self.running = True
-        self.boisko = pygame.image.load("../graphs/boisko.png").convert_alpha()
+        self.boisko = pygame.image.load(resource_path("graphs/boisko.png")).convert_alpha()
 
         #Game
         self.player = Messi(260,350)
         self.ball = Ball(440, 550)
 
         #Music
-        pygame.mixer.music.load("../music/K'NAAN - Wavin' Flag (Coca-Cola Celebration Mix).mp3")  # Ścieżka do pliku muzycznego
+        pygame.mixer.init()
+        pygame.mixer.music.load(resource_path("music/K'NAAN - Wavin' Flag (Coca-Cola Celebration Mix).mp3"))
+        # Ścieżka do pliku muzycznego
 
         # Rozpoczęcie odtwarzania od 30. sekundy
         pygame.mixer.music.play(-1, start=7)
+        pygame.mixer.music.set_volume(0.5)
 
     def update(self):
         self.ball.update()
